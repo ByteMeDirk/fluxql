@@ -1,0 +1,11 @@
+id,user_id,product,amount,status
+101,1,Widget,25.50,completed
+102,2,Gadget,15.00,pending
+103,1,Gizmo,42.00,completed
+104,3,Widget,25.50,completed
+105,4,Gadget,15.00,cancelled
+106,5,Gizmo,42.00,pending
+107,3,Widget,25.50,completed
+108,7,Gadget,15.00,completed
+109,1,Widget,25.50,pending
+110,8,Gizmo,42.00,completed

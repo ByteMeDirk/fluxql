@@ -1,0 +1,9 @@
+# aggregation_pipeline.flx — Group and aggregate data
+let orders = from("csv://./orders.csv")
+
+# Group by status and aggregate
+let summary = orders
+  |> group("status")
+  |> agg({ total: sum("amount"), count: count("id"), avg_val: avg("amount") })
+
+print(summary)

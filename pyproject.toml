@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluxql"
+version = "0.1.0"
+description = "A functional, expression-oriented DSL for composable data pipelines"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "FluxQL Team"}]
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary"]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+fluxql = "cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["fluxql*", "cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

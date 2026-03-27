@@ -1,0 +1,12 @@
+# load_to_db.flx — Extract from CSV, transform, save to SQLite
+let users = from("csv://./users.csv")
+
+# Transform: add a full_name column and filter
+let transformed = users
+  |> filter(fn(r) => r.age >= 25)
+  |> map(fn(r) => { id: r.id, full_name: r.first_name + " " + r.last_name, age: r.age, email: r.email })
+
+# Save to SQLite
+save(transformed, "sqlite://./output.db", "users_transformed")
+
+print(transformed)

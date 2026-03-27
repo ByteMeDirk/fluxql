@@ -1,0 +1,9 @@
+# basic_extract.flx — Load CSV, filter rows, print results
+let users = from("csv://./users.csv")
+
+# Filter users older than 25
+let adults = users
+  |> filter(fn(r) => r.age > 25)
+  |> sort("age", :desc)
+
+print(adults)

@@ -1,0 +1,13 @@
+# multi_join.flx — Join two CSV sources on a key
+let users = from("csv://./users.csv")
+let orders = from("csv://./orders.csv")
+
+# Left join users with orders on user id
+let enriched = join(users, orders, fn(u, o) => u.id == o.user_id, :left)
+
+# Map to a clean shape
+let result = enriched
+  |> map(fn(r) => { name: r.first_name + " " + r.last_name, product: r.product, amount: r.amount })
+  |> sort("amount", :desc)
+
+print(result)
